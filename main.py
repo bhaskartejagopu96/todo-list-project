@@ -3,8 +3,12 @@ tasks = []
 
 def add_task():
     task = input("Enter a task: ")
-    tasks.append({"task": task, "completed": False})
-    print("Task added successfully!")
+
+    if task.strip() == "":
+        print("Task cannot be empty!")
+    else:
+        tasks.append({"task": task, "completed": False})
+        print("Task added successfully!")
 
 def view_tasks():
     if not tasks:
