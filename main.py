@@ -33,16 +33,21 @@ def delete_task():
 
 def complete_task():
     view_tasks()
-    if tasks:
-        try:
-            number = int(input("Enter task number to complete: "))
-            if 1 <= number <= len(tasks):
-                tasks[number - 1]["completed"] = True
-                print("Task completed!")
-            else:
-                print("Invalid task number.")
-        except ValueError:
-            print("Please enter a valid number.")
+
+    if not tasks:
+        return
+
+    try:
+        number = int(input("Enter task number to complete: "))
+
+        if 1 <= number <= len(tasks):
+            tasks[number - 1]["completed"] = True
+            print("Task completed!")
+        else:
+            print("Invalid task number!")
+
+    except ValueError:
+        print("Please enter a valid number.")
 
 while True:
     print("\n--- TO-DO LIST MANAGER ---")
